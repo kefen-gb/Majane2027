@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KEFEN · Majane 2027</title>
+  <meta name="description" content="Los recuerdos de KEFEN en Majane 2027.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav" id="nav">
+    <a href="#inicio" class="nav-logo"><span class="c">K</span><span class="v">E</span><span class="c">F</span><span class="v">E</span><span class="c">N</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#momentos">Momentos</a></li>
+      <li><a href="#madrijim">Madrijim</a></li>
+      <li><a href="#banda">Banda sonora</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#bola">Máquina de recuerdos</a></li>
+    </ul>
+  </nav>
+
+  <!-- PORTADA -->
+  <header class="hero" id="inicio">
+    <div class="orbs" aria-hidden="true">
+      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+      <span class="orb o4"></span><span class="orb o5"></span><span class="orb o6"></span>
+      <span class="orb o7"></span><span class="orb o8"></span>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="c">K</span><span class="v">E</span><span class="c">F</span><span class="v">E</span><span class="c">N</span>
+      </h1>
+      <p class="hero-sub">MAJANE 2027</p>
+      <p class="hero-frase">"Más allá de todo."</p>
+      <a href="#momentos" class="btn btn-primary">ENTRAR A NUESTROS RECUERDOS</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- A. NUESTROS MOMENTOS -->
+    <section class="seccion" id="momentos">
+      <div class="card card-janijim">
+        <div class="card-visual" aria-hidden="true">
+          <div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div>
+        </div>
+        <h2>Nuestros momentos</h2>
+        <p>Un álbum que armamos entre todos. Cada foto y cada video que sacaste durante Majane forma parte de lo que vivimos. Subí los tuyos y dejá que el resto también los vea.</p>
+        <a href="#" data-drive="janijim" class="btn btn-primary btn-grande">SUBIR MIS FOTOS</a>
+      </div>
+    </section>
+
+    <!-- B. DESDE LOS MADRIJIM -->
+    <section class="seccion seccion-alt" id="madrijim">
+      <div class="card card-madrijim">
+        <div class="card-visual" aria-hidden="true">
+          <div class="polaroid p1"></div><div class="polaroid p2"></div>
+        </div>
+        <h2>Desde los madrijim</h2>
+        <p>Las fotos de nuestras cámaras digitales, los iPods y los momentos que quizás no llegaste a ver. Un archivo especial de Majane.</p>
+        <a href="#" data-drive="madrijim" class="btn btn-secundario btn-grande">DESCUBRIR LAS FOTOS</a>
+      </div>
+    </section>
+
+    <!-- C. BANDA SONORA -->
+    <section class="seccion" id="banda">
+      <h2 class="titulo-seccion">La banda sonora</h2>
+      <p class="subtitulo">Canciones para revivir Majane.</p>
+      <div class="playlists" id="playlists"></div>
+    </section>
+
+    <!-- D. CARTA -->
+    <section class="seccion seccion-alt" id="carta">
+      <h2 class="titulo-seccion">Una carta para KEFEN</h2>
+      <button class="sobre-boton" id="abrirCarta" aria-label="Abrir la carta">
+        <span class="sobre-solapa" aria-hidden="true"></span>
+        <span class="sobre-texto">Tocá para abrir</span>
+      </button>
+    </section>
+
+    <!-- E. MÁQUINA DE RECUERDOS -->
+    <section class="seccion" id="bola">
+      <h2 class="titulo-seccion">La máquina de los recuerdos</h2>
+      <p class="subtitulo">Contanos tu momento favorito de Majane. Cuando participen todos, la máquina se abre y los recuerdos aparecen como post-its.</p>
+
+      <form class="form-recuerdo" id="formRecuerdo">
+        <label>Nombre
+          <input type="text" name="nombre" required maxlength="40" autocomplete="given-name">
+        </label>
+        <label>Mi momento favorito de Majane
+          <textarea name="favorito" required maxlength="300" rows="3"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary" id="btnEnviar">GUARDAR MI MOMENTO</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+
+      <div class="maquina-control">
+        <button class="btn btn-secundario" id="btnMaquina" disabled>ABRIR LA MÁQUINA</button>
+        <p class="form-msg" id="maquinaMsg"></p>
+      </div>
+
+      <div class="tablero" id="tablero" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-frase">"Hay momentos que terminan, pero nunca dejan de existir."</p>
+    <p class="footer-firma"><span class="c">K</span><span class="v">E</span><span class="c">F</span><span class="v">E</span><span class="c">N</span> · Majane 2027</p>
+  </footer>
+
+  <!-- VENTANA DE LA CARTA -->
+  <div class="modal" id="cartaModal" hidden>
+    <div class="carta-ventana" role="dialog" aria-modal="true" aria-label="Carta">
+      <button class="modal-cerrar" id="cerrarCarta" aria-label="Cerrar carta">✕</button>
+      <div class="carta">
+        <div class="carta-contenido" id="cartaContenido"></div>
+        <p class="carta-firma" id="cartaFirma"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
