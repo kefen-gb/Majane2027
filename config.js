@@ -22,7 +22,7 @@ const CONFIG = {
     {
       id: "fiesta",
       titulo: "FIESTA",
-      descripcion: "Para revivir las noches y año nuevo.",
+      descripcion: "Para revivir las Harkadot.",
       link: "https://open.spotify.com/playlist/015fE3pdoddcJ171A53dFt?si=NMoABuWcRgS0iSxdzoHvnw"
     },
     {
